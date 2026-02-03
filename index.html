@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Пожелания для всех солдат</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+}
+
+header {
+    background: #020617;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+
+#wishBox {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+button {
+    background: #22c55e;
+    border: none;
+    padding: 10px 16px;
+    color: black;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 6px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.volume {
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    margin: 30px 0;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🪖 Пожелания для всех солдат</h1>
+
+<button onclick="toggleMusic()">🎵 Музыка</button>
+
+<div class="volume">
+Громкость:
+<input type="range" min="0" max="1" step="0.01"
+       value="0.5" oninput="setVolume(this.value)">
+</div>
+</header>
+
+<div class="container">
+
+<div id="wishBox">
+<p id="wishText">Нажмите кнопку ниже</p>
+
+<button onclick="randomWish()">Случайное пожелание</button>
+<button onclick="copyWish()">Скопировать</button>
+</div>
+
+</div>
+
+<footer>
+От Богдана
+</footer>
+
+<audio id="bgMusic" loop>
+    <source src="Den_Pobedy.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const wishes = [
+"Берегите себя и возвращайтесь домой живыми и здоровыми.",
+"Крепких сил, стойкости и выдержки каждому из вас.",
+"Пусть рядом всегда будут надёжные товарищи.",
+"Спокойных дежурств и ясного неба.",
+"Пусть удача сопровождает на каждом шагу.",
+"Спасибо за вашу службу и мужество.",
+"Пусть каждый день приближает вас к дому.",
+"Силы духа и уверенности в себе.",
+"Возвращайтесь с победой и миром.",
+"Мы гордимся вами.",
+"Пусть здоровье будет крепким, а сердце сильным.",
+"Терпения и стойкости в любых условиях.",
+"Пусть вас хранит судьба.",
+"Желаем благополучия и спокойствия.",
+"Чести и мужества каждому солдату.",
+"Пусть путь будет безопасным.",
+"Спасибо за ваш труд и отвагу.",
+"Пусть дома вас всегда ждут.",
+"Сил и веры в лучшее.",
+"Желаем мира и добра."
+];
+
+const wishText = document.getElementById("wishText");
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.5;
+
+function randomWish() {
+    const rand = Math.floor(Math.random() * wishes.length);
+    wishText.textContent = wishes[rand];
+}
+
+function copyWish() {
+    navigator.clipboard.writeText(wishText.textContent);
+    alert("Скопировано!");
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+function setVolume(value) {
+    music.volume = value;
+}
+
+</script>
+
+</body>
+</html>
